@@ -1,0 +1,31 @@
+{
+  "users": [
+    { "user_id": "admin01", "user_name": "田中 一郎", "password": "pass", "is_admin": true },
+    { "user_id": "yamada_taro", "user_name": "山田 太郎", "password": "pass", "is_admin": false },
+    { "user_id": "suzuki_hanako", "user_name": "鈴木 花子", "password": "pass", "is_admin": false },
+    { "user_id": "sato_kenta", "user_name": "佐藤 健太", "password": "pass", "is_admin": false },
+    { "user_id": "takahashi_yui", "user_name": "高橋 結衣", "password": "pass", "is_admin": false },
+    { "user_id": "ito_daiki", "user_name": "伊藤 大輝", "password": "pass", "is_admin": false },
+    { "user_id": "admin", "user_name": "admin", "password": "pass", "is_admin": true },
+    { "user_id": "student", "user_name": "student", "password": "pass", "is_admin": false }
+  ],
+  "relations": [
+    { "chat_id": "c001", "admin_user_id": "admin01", "student_user_id": "yamada_taro" },
+    { "chat_id": "c002", "admin_user_id": "admin01", "student_user_id": "suzuki_hanako" },
+    { "chat_id": "c003", "admin_user_id": "admin01", "student_user_id": "sato_kenta" },
+    { "chat_id": "c004", "admin_user_id": "admin01", "student_user_id": "takahashi_yui" },
+    { "chat_id": "c005", "admin_user_id": "admin01", "student_user_id": "ito_daiki" },
+    { "chat_id": "c006", "admin_user_id": "admin", "student_user_id": "student" }
+  ],
+  "chats": [
+    { "message_id": "m001", "chat_id": "c001", "user_id": "yamada_taro", "contents": "お世話になっております。山田太郎です。", "time_stamp": "2026-08-26T10:25:00.000Z", "is_read": true },
+    { "message_id": "m002", "chat_id": "c001", "user_id": "admin01", "contents": "山田さん、お世話になっております。どうされましたか？", "time_stamp": "2026-08-26T10:27:00.000Z", "is_read": true },
+    { "message_id": "m003", "chat_id": "c001", "user_id": "yamada_taro", "contents": "明日の面接ですが、体調不良のため欠席させてください。", "time_stamp": "2026-08-26T10:30:00.000Z", "is_read": false, "is_urgent": true, "category": "面接", "detail": "欠席連絡" },
+    { "message_id": "m011", "chat_id": "c002", "user_id": "suzuki_hanako", "contents": "インターンの日程変更をお願いできますでしょうか。", "time_stamp": "2026-08-26T09:12:00.000Z", "is_read": false, "is_urgent": true, "category": "インターン", "detail": "日程変更" },
+    { "message_id": "m021", "chat_id": "c003", "user_id": "sato_kenta", "contents": "Zoomに入れません。URLを再送いただけますか？", "time_stamp": "2026-08-25T18:45:00.000Z", "is_read": false, "is_urgent": true, "category": "面接", "detail": "Zoomに入れない" },
+    { "message_id": "m022", "chat_id": "c003", "user_id": "admin01", "contents": "失礼いたしました。改めてURLをお送りします。", "time_stamp": "2026-08-25T18:50:00.000Z", "is_read": true },
+    { "message_id": "m031", "chat_id": "c004", "user_id": "takahashi_yui", "contents": "本日はありがとうございました。よろしくお願いいたします。", "time_stamp": "2026-08-25T16:02:00.000Z", "is_read": true },
+    { "message_id": "m041", "chat_id": "c005", "user_id": "ito_daiki", "contents": "会社説明会の参加を希望します。", "time_stamp": "2026-08-24T11:20:00.000Z", "is_read": true },
+    { "message_id": "m051", "chat_id": "c006", "user_id": "student", "contents": "こんにちは", "time_stamp": "2026-08-26T09:00:00.000Z", "is_read": false }
+  ]
+}

@@ -1,0 +1,105 @@
+/* アプリ全体で共通の土台となるスタイル
+   ここでは「色・角丸・余白・フォント」をCSS変数として定義し、
+   各画面のCSSからは変数を参照するだけにする */
+
+:root {
+  /* アクセント（水色） */
+  --color-primary: #00a8de;
+  --color-primary-dark: #0089b8;
+  --color-primary-soft: #b7ecf7;
+  --color-primary-pale: #e8f7fc;
+
+  /* 緊急（赤系ピンク） */
+  --color-urgent-bg: #e7b6b6;
+  --color-urgent-pale: #f6dcdc;
+  --color-urgent-text: #7d2b2b;
+  --color-danger: #d32f2f;
+  --color-warning: #ffd21e;
+
+  /* 文字 */
+  --color-text: #1b1b1b;
+  --color-text-sub: #666666;
+  --color-text-muted: #888888;
+
+  /* 面・罫線 */
+  --color-surface: #ffffff;
+  --color-surface-sub: #f2f2f2;
+  --color-surface-unread: #f0f8ff;
+  --color-border: #e0e0e0;
+  --color-border-strong: #d5dade;
+  --color-pill-bg: #e2e4e6;
+
+  /* 角丸 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* レイアウト */
+  --header-height: 100px;
+  --sidebar-width: 360px;
+
+  /* 丸アバターのサイズ */
+  --avatar-size-sm: 44px;
+  --avatar-size-md: 48px;
+  --avatar-size-lg: 52px;
+
+  --font-family-base: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+    "Yu Gothic", "YuGothic", Meiryo, system-ui, sans-serif;
+}
+
+html {
+  /* Vuetify のリセットが常時スクロールバーを出すため、ここで戻す */
+  overflow-y: auto;
+  height: 100%;
+  font-family: var(--font-family-base);
+}
+
+body {
+  /* 全画面レイアウトのため、旧 style.css の padding: 2em は 0 にしている */
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  font-family: var(--font-family-base);
+  font-weight: 700;
+}
+
+#app {
+  height: 100%;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* 旧 style.css から引き継いだ汎用ボタン（トーンだけ現在の配色に合わせている） */
+.button-normal {
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  color: var(--color-text-sub);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button-normal:hover {
+  background-color: var(--color-surface-sub);
+}
+
+.button-normal:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

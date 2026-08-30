@@ -1,0 +1,66 @@
+/* チャット一覧画面（ChatList.vue）固有のスタイル
+   共通の枠組みは css/chat-common.css を参照 */
+
+/* 一覧画面のサイドバーは「検索欄」と「新着順」を2段で置く */
+.chat-list-side-header {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 10px 14px 8px;
+}
+
+/* 「緊急の未読のみ」ボタンと「新着順」の並び（.side-sort-row）、および
+   ボタン本体（.side-urgent-filter）のスタイルは chat_admin でも使うため
+   chat-common.css に移動した。
+   このファイルは scoped のため、ここに置くと chat_list でしか効かない */
+
+/* 緊急マークのスタイル（.side-item-name-row / .side-badge-urgent /
+   .side-item-urgent）は chat_admin でも使うため chat-common.css に移動した。
+   このファイルは scoped のため、ここに置くと chat_list でしか効かない */
+
+/* 右側パネル（相手を選ぶまでは空） */
+.chat-list-blank {
+  gap: 8px;
+  flex-direction: column;
+}
+
+.chat-list-blank-error {
+  color: var(--color-danger);
+}
+
+@media (max-width: 700px) {
+  .chat-list-side-header {
+    padding: 8px;
+  }
+
+  /* サイドバーが 168px まで細るので、この画面に限って行の余白を詰め、
+     「名前＋緊急マーク」を1行に収める余地を作る */
+  .side-item {
+    gap: 8px;
+    padding: 12px 8px;
+  }
+
+  .side-item-name-row {
+    gap: 6px;
+  }
+
+  /* 幅が足りないぶんバッジも詰めるが、字は 13px までに留める */
+  .side-badge-urgent {
+    height: 20px;
+    padding: 0 6px;
+    font-size: 13px;
+    letter-spacing: normal;
+  }
+}
+
+.chat-list-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chat-list-blank-note {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}

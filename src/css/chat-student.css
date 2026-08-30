@@ -1,0 +1,352 @@
+/* 候補者のチャット画面（ChatStudent.vue）固有のスタイル
+   共通の枠組みは css/chat-common.css を参照 */
+
+/* 選択ボタンは画面高さの15%を基準にする。案内バーはタグと質問が収まる高さを確保する。 */
+.app-shell {
+  --student-category-font: max(24px, calc(28 * var(--student-unit)));
+  --student-detail-font: max(21px, calc(24 * var(--student-unit)));
+  --student-bottom-height: 15vh; /* 案内バー＋フッターの合計 */
+  --student-unit: calc(var(--student-bottom-height) / 205); /* 元の寸法を同比率で縮小 */
+  --student-guide-height: calc(48 * var(--student-unit)); /* 案内バー（1/3・2/3）の高さ */
+  --student-footer-frame: calc(24 * var(--student-unit) + 1px); /* フッターの上下padding(12+12)＋上罫線(1px) */
+}
+
+/* 未ログイン時の案内 */
+.student-guard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-sub);
+}
+
+.student-guard a {
+  color: var(--color-primary);
+}
+
+/* ===== 案内バー（⚠緊急ピル＋説明文） ===== */
+.student-step-guide {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--student-unit));
+  box-sizing: border-box;
+  min-height: var(--student-guide-height);
+  padding: calc(10 * var(--student-unit)) calc(24 * var(--student-unit));
+  background-color: var(--color-surface);
+}
+
+.student-urgent-pill {
+  border: 1px solid #840000;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7 * var(--student-unit));
+  padding: calc(4 * var(--student-unit)) calc(14 * var(--student-unit));
+  border-radius: var(--radius-pill);
+  background-color: var(--color-urgent-pale);
+  color: var(--color-urgent-text);
+  font-size: calc(13 * var(--student-unit));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.student-step-text {
+  min-width: 0;
+  font-size: calc(15 * var(--student-unit));
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 0.12em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.student-back {
+  flex-shrink: 0;
+  margin-left: auto;
+  /* 緊急タグ（約70×24px）の約80%を目安に、画面の高さによらず読みやすくする。 */
+  box-sizing: border-box;
+  min-width: 56px;
+  min-height: 20px;
+  padding: 2px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text-sub);
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.student-back:hover {
+  background-color: var(--color-surface-sub);
+}
+
+/* ===== フッター（選択ボタン置き場） ===== */
+.student-footer {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: calc(12 * var(--student-unit)) calc(16 * var(--student-unit));
+  background-color: var(--color-surface-sub);
+  border-top: 1px solid var(--color-border);
+}
+
+.student-footer-input {
+  height: auto;
+  background-color: var(--color-surface);
+  border-top: none;
+  padding: 0;
+}
+
+/* 大ボタン2つ（初期状態） */
+.student-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(24 * var(--student-unit));
+  height: calc(var(--student-bottom-height) - var(--student-footer-frame));
+}
+
+.student-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(20 * var(--student-unit));
+  box-sizing: border-box;
+  padding: calc(8 * var(--student-unit)) calc(16 * var(--student-unit));
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.student-menu-button:hover {
+  background-color: var(--color-primary-pale);
+}
+
+.student-menu-icon {
+  flex-shrink: 0;
+  width: calc(56 * var(--student-unit));
+  height: calc(56 * var(--student-unit));
+}
+
+.student-menu-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6 * var(--student-unit));
+  min-width: 0;
+}
+
+.student-menu-title {
+  font-size: calc(34 * var(--student-unit));
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.student-menu-note {
+  font-size: calc(15 * var(--student-unit) + 4px);
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* 選択肢ボタン（1/3・2/3）。上に案内バーが出る分だけ低くする */
+.student-choices {
+  display: grid;
+  gap: calc(16 * var(--student-unit));
+  height: calc(
+    var(--student-bottom-height) - var(--student-guide-height) -
+      var(--student-footer-frame)
+  );
+}
+
+.student-choices-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.student-choices-4 {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: calc(12 * var(--student-unit)) calc(16 * var(--student-unit));
+}
+
+.student-choice-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: calc(8 * var(--student-unit)) calc(12 * var(--student-unit));
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--student-category-font);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.student-choices-4 .student-choice-button {
+  font-size: var(--student-detail-font);
+}
+
+.student-choice-button:hover {
+  background-color: var(--color-primary-pale);
+}
+
+@media (max-width: 900px) {
+  /* 狭い画面でも下部の合計高さは全ステップで同じにする */
+  .app-shell {
+    --student-unit: calc(var(--student-bottom-height) / 157);
+    --student-category-font: max(18px, calc(17 * var(--student-unit)));
+    --student-detail-font: var(--student-category-font);
+    --student-guide-height: calc(38 * var(--student-unit));
+  }
+
+  .student-step-guide {
+    padding: calc(8 * var(--student-unit)) calc(16 * var(--student-unit));
+    gap: calc(8 * var(--student-unit));
+  }
+
+  .student-step-text {
+    font-size: calc(13 * var(--student-unit));
+    letter-spacing: 0.04em;
+  }
+
+.student-menu,
+  .student-choices {
+    gap: calc(12 * var(--student-unit));
+  }
+
+  .student-menu-button {
+    flex-direction: column;
+    gap: calc(6 * var(--student-unit));
+  }
+
+  .student-menu-icon {
+    width: calc(34 * var(--student-unit));
+    height: calc(34 * var(--student-unit));
+  }
+
+  .student-menu-title {
+    font-size: calc(20 * var(--student-unit));
+    letter-spacing: 0.08em;
+  }
+
+  .student-menu-note {
+    font-size: calc(12 * var(--student-unit) + 4px);
+  }
+
+  .student-choice-button,
+  .student-choices-4 .student-choice-button {
+    font-size: var(--student-category-font);
+    letter-spacing: 0.04em;
+  }
+}
+
+/* サイドバー上部は「新着順」だけを右寄せで置く */
+.student-side-header {
+  justify-content: flex-end;
+}
+
+/* 入力欄・送信ボタンの寸法は管理者画面と同じchat-common.cssを使う。 */
+.student-step-guide .icon-warning {
+  width: 14px;
+  height: 14px;
+}
+/* 回答タグと質問を2段に配置する。 */
+.student-step-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+}
+.student-step-tags {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.student-urgent-pill,
+.student-answer-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.student-answer-tag {
+  border: 1px solid var(--color-primary);
+  background-color: var(--color-surface-sub);
+  color: var(--color-text);
+}
+
+/* 質問は選択肢の2/3。縮小時にも読める選択肢の最小サイズを基準にする。 */
+.student-step-guide .student-step-text {
+  font-size: calc(var(--student-category-font) * 2 / 3);
+  line-height: 1.4;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.student-step-guide[data-step="detail"] .student-step-text,
+.student-step-guide[data-step="message"] .student-step-text {
+  font-size: calc(var(--student-detail-font) * 2 / 3);
+}
+.student-choices-3 {
+  min-height: calc(var(--student-category-font) * 1.2 + 16 * var(--student-unit) + 4px);
+}
+.student-choices-4 {
+  min-height: calc(var(--student-detail-font) * 2.4 + 44 * var(--student-unit) + 8px);
+}
+
+/* しっぽを角丸より下に置き、本体の枠線に重ねて継ぎ目を隠す。 */
+.bubble-other::before {
+  top: 8px;
+  left: -15px;
+  width: 17px;
+  height: 22px;
+}
+.bubble-other::after {
+  top: 9px;
+  left: -13px;
+  width: 16px;
+  height: 19px;
+}
+.bubble-mine::after {
+  top: 8px;
+  right: -12px;
+  width: 14px;
+  height: 19px;
+}
+
+/* 時刻・既読の配置は chat-common.css に集約したため、ここでの上書きは不要 */
+
+/* 3問目のタグ・質問・戻るボタンを、中央寄せの入力欄の幅に揃える。 */
+.student-step-guide[data-step="message"] {
+  align-self: center;
+  width: calc(100% - 64px);
+  max-width: 760px;
+  min-height: 0;
+  padding: 8px 0 0;
+  gap: 8px 12px;
+}
+
+@media (max-width: 900px) {
+  .student-step-guide[data-step="message"] {
+    width: calc(100% - 32px);
+  }
+}

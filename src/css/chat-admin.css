@@ -1,0 +1,50 @@
+/* 採用担当のチャット画面（ChatAdmin.vue）固有のスタイル
+   共通の枠組みは css/chat-common.css を参照 */
+
+/* サイドバーは「検索欄」と「緊急の未読のみ／新着順」を2段で置く */
+.chat-admin-side-header {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 10px 14px 8px;
+}
+
+/* 2段目の並びは chat_list と共通の .side-sort-row（chat-common.css）を使う */
+
+/* 入力欄は Enter 送信もできるので、複数行入力でも高さが崩れないようにする */
+.chat-admin-input {
+  max-height: 96px;
+}
+
+@media (max-width: 700px) {
+  .chat-admin-side-header {
+    padding: 8px;
+  }
+}
+
+.chat-admin-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* しっぽを角丸より下に置き、本体の枠線に重ねて継ぎ目を隠す。 */
+.bubble-other::before {
+  top: 8px;
+  left: -15px;
+  width: 17px;
+  height: 22px;
+}
+.bubble-other::after {
+  top: 9px;
+  left: -13px;
+  width: 16px;
+  height: 19px;
+}
+.bubble-mine::after {
+  top: 8px;
+  right: -12px;
+  width: 14px;
+  height: 19px;
+}

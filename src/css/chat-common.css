@@ -1,0 +1,753 @@
+/* チャット系画面（chat_list / chat_admin / chat_student）で共通のスタイル
+   「ヘッダ / 左サイドバー / 右チャット本体」の3ブロック構成をここで作る */
+
+/* ===== 画面全体（ヘッダ＋本体の縦2段） ===== */
+.app-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.app-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+/* ===== 左サイドバー ===== */
+.side-panel {
+  flex-shrink: 0;
+  width: var(--sidebar-width);
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.side-panel-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 14px;
+}
+
+.side-search {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+
+.side-search::placeholder {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.side-search:focus {
+  border-color: var(--color-primary);
+}
+
+.side-search-clear {
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text-sub);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.side-search-clear:hover {
+  background-color: var(--color-surface-sub);
+}
+
+/* 「新着順 ▽」の表示（並び順は最新のメッセージ順で固定のため、表示のみ） */
+.side-sort {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.side-sort-caret {
+  color: var(--color-text);
+  font-size: 11px;
+}
+
+.side-list {
+  flex: 1;
+  min-height: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.side-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+}
+
+.side-item:hover {
+  background-color: var(--color-primary-pale);
+}
+
+.side-item-unread {
+  background-color: var(--color-surface-unread);
+}
+
+.side-item-active {
+  background-color: var(--color-primary-pale);
+}
+
+/* クリックできない表示専用の行（chat_student のサイドバー） */
+.side-item-static {
+  cursor: default;
+}
+
+.side-item-static:hover {
+  background-color: transparent;
+}
+
+.side-item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.side-item-name {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side-item-message {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side-item-meta {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.side-item-time {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.side-badge {
+  min-width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== 一覧の緊急マーク（chat_list / chat_admin の両方で使う） ===== */
+
+/* 候補者名と緊急マークを1行に並べる。
+   名前が長いときはバッジを潰さず、名前側だけを ... で省略させたいので
+   バッジは flex-shrink: 0、名前は min-width: 0 で縮めるようにしている */
+.side-item-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* 上の省略指定（overflow/text-overflow）を効かせるため、
+   flex 子要素として縮めるようにする */
+.side-item-name-row .side-item-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 一覧の行に出す緊急マーク。
+   見逃し防止が目的なので、候補者名（19px）と同じくらいの大きさにする */
+.side-badge-urgent {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-urgent-bg);
+  color: var(--color-urgent-text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* 緊急の未読がある行は、行ごと薄い赤にして一覧をざっと見ただけで分かるようにする。
+   未読（薄い水色）と両方付く行では緊急を勝たせたいので、
+   .side-item を重ねて詳細度を上げている */
+.side-item.side-item-urgent {
+  background-color: var(--color-urgent-pale);
+}
+
+/* hover で水色に化けると緊急感が消えるため、
+   赤系のまま一段濃くしてクリックできることだけ伝える */
+.side-item.side-item-urgent:hover {
+  background-color: var(--color-urgent-bg);
+}
+
+/* hover 時は行の背景がバッジと同じ色になるので、
+   バッジ側を濃い赤に反転させて埋もれないようにする */
+.side-item.side-item-urgent:hover .side-badge-urgent {
+  background-color: var(--color-urgent-text);
+  color: var(--color-urgent-pale);
+}
+
+/* 緊急マークと「新着順」を1行に並べる。
+   サイドバーが細いと入りきらないので折り返し、「新着順」は右端に寄せる */
+.side-sort-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.side-sort-row .side-sort {
+  margin-left: auto;
+}
+
+/* 緊急かつ未読だけに絞り込むトグル。高さ・字の大きさは隣の .side-sort に揃える */
+.side-urgent-filter {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.side-urgent-filter:hover {
+  border-color: var(--color-urgent-bg);
+  background-color: var(--color-urgent-pale);
+}
+
+/* ON のときは緊急色で塗りつぶし、文字を読まなくても状態が分かるようにする */
+.side-urgent-filter.is-active {
+  border-color: var(--color-urgent-text);
+  background-color: var(--color-urgent-bg);
+  color: var(--color-urgent-text);
+}
+
+.side-urgent-filter.is-active:hover {
+  background-color: var(--color-urgent-bg);
+}
+
+.side-urgent-filter:focus-visible {
+  outline: 2px solid var(--color-urgent-text);
+  outline-offset: 1px;
+}
+
+.side-empty {
+  padding: 20px 16px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ===== 丸アバター ===== */
+.avatar {
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.avatar-sm {
+  width: var(--avatar-size-sm);
+  height: var(--avatar-size-sm);
+  font-size: 17px;
+}
+
+.avatar-md {
+  width: var(--avatar-size-md);
+  height: var(--avatar-size-md);
+  font-size: 18px;
+}
+
+.avatar-lg {
+  width: var(--avatar-size-lg);
+  height: var(--avatar-size-lg);
+  font-size: 20px;
+}
+
+/* ===== 右側チャット本体 ===== */
+.chat-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.chat-panel-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.chat-panel-title {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chat-panel-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-panel-sub {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 相手を選んでいないときの空パネル */
+.chat-panel-blank {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ===== メッセージ表示領域 ===== */
+.message-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px 32px 32px;
+}
+
+.message-empty {
+  margin-top: 32px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 日付ピル */
+.date-pill-row {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 24px;
+}
+
+.date-pill {
+  padding: 3px 20px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-pill-bg);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* メッセージ1件 */
+.message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.message-row-mine {
+  flex-direction: row-reverse;
+}
+
+/* 緊急タグと「吹き出し＋時刻」を縦に積む
+   時刻・既読は吹き出しの幅ぶん外に出るため、その分だけ幅に余裕を持たせている */
+.message-block {
+  min-width: 0;
+  max-width: min(72%, 500px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.message-row-mine .message-block {
+  align-items: flex-end;
+}
+
+/* 吹き出しと時刻・既読を横に並べる行
+   時刻・既読を message-block の外に置くと、緊急タグが吹き出しより横に長いときに
+   タグの右端へ揃ってしまうため、吹き出しと同じ行に入れて必ず隣に来るようにする */
+.message-line {
+  max-width: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.message-row-mine .message-line {
+  flex-direction: row-reverse;
+}
+
+/* 吹き出し */
+.bubble {
+  position: relative;
+  box-sizing: border-box;
+  /* message-line の中で時刻・既読に押されたときに縮めるようにする */
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.bubble-other {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+}
+
+/* 相手の吹き出しのしっぽ（左上・枠線つきなので2枚重ねる） */
+.bubble-other::before,
+.bubble-other::after {
+  content: "";
+  position: absolute;
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+}
+
+.bubble-other::before {
+  top: -1px;
+  left: -15px;
+  width: 16px;
+  height: 22px;
+  background-color: var(--color-border-strong);
+}
+
+.bubble-other::after {
+  top: 0;
+  left: -13px;
+  width: 14px;
+  height: 19px;
+  background-color: var(--color-surface);
+}
+
+.bubble-mine {
+  background-color: var(--color-primary-soft);
+  border: none;
+}
+
+/* 自分の吹き出しのしっぽ（右上） */
+.bubble-mine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -13px;
+  width: 14px;
+  height: 19px;
+  background-color: var(--color-primary-soft);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* 緊急タグ（吹き出しの上） */
+.urgent-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-bottom: 8px;
+  padding: 5px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-urgent-bg);
+  color: var(--color-urgent-text);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.urgent-tag-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.urgent-tag-sep {
+  opacity: 0.6;
+}
+
+.icon-warning {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+/* 時刻・既読（吹き出しの下端の真横に置く） */
+.message-meta {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding-bottom: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* 自分の行は row-reverse で吹き出しの左側に来るため、文字を吹き出し側へ寄せる */
+.message-row-mine .message-meta {
+  align-items: flex-end;
+}
+
+/* ===== 入力欄（pill状） ===== */
+.input-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px 24px;
+  background-color: var(--color-surface);
+}
+
+.input-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 760px;
+  box-sizing: border-box;
+  padding: 6px 10px 6px 20px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+}
+
+.input-pill-text {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 4px 0 0;
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-y: auto;
+}
+
+.input-pill-text::placeholder {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.send-button {
+  flex-shrink: 0;
+  width: 40px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.send-button:hover:not(:disabled) {
+  color: var(--color-primary-dark);
+}
+
+.send-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.send-icon {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+/* ===== エラー表示 ===== */
+.chat-error {
+  flex-shrink: 0;
+  margin: 0 32px 8px;
+  color: var(--color-danger);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ===== レスポンシブ（狭い画面ではサイドバーを細くする） ===== */
+@media (max-width: 900px) {
+  :root {
+    --sidebar-width: 240px;
+    --avatar-size-sm: 36px;
+    --avatar-size-md: 40px;
+    --avatar-size-lg: 44px;
+  }
+
+  .side-item {
+    gap: 10px;
+    padding: 12px 12px;
+  }
+
+  .side-item-name {
+    font-size: 16px;
+  }
+
+  /* サイドバーが細くなると行自体が低くなるので、緊急マークも少しだけ小さくする。
+     （見逃し防止が目的なので、10〜11px までは下げない） */
+  .side-badge-urgent {
+    height: 22px;
+    padding: 0 9px;
+    font-size: 14px;
+  }
+
+  .chat-panel-name {
+    font-size: 18px;
+  }
+
+  .message-area {
+    padding: 16px 16px 24px;
+  }
+
+  /* 時刻・既読を内側に含むぶん、吹き出しが痩せないよう広めにとる */
+  .message-block {
+    max-width: 88%;
+  }
+
+  .date-pill {
+    font-size: 12px;
+    padding: 3px 16px;
+  }
+
+  .input-bar {
+    padding: 12px 16px 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --sidebar-width: 168px;
+  }
+
+  /* サイドバーが細くなる幅。flex-wrap は付けない
+     （chat_list / chat_admin のヘッダは flex-direction: column なので、
+     wrap すると行の幅が中身基準になりサイドバーからはみ出す） */
+  .side-panel-header {
+    flex-wrap: nowrap;
+    padding: 8px;
+  }
+
+  .side-item-time {
+    display: none;
+  }
+
+  /* 細いサイドバーでは2段に折り返るので、少しだけ小さくして収まりを良くする */
+  .side-urgent-filter {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}

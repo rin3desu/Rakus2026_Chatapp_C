@@ -1,0 +1,25 @@
+/* 旧サンプル画面（Chat.vue）のスタイル
+   現在の導線からは使われていないが、表示が崩れないよう既存の指定をそのまま残している */
+
+.link {
+  text-decoration: none;
+}
+
+.area {
+  width: 500px;
+  border: 1px solid #000;
+  margin-top: 8px;
+}
+
+.item {
+  display: block;
+}
+
+.util-ml-8px {
+  margin-left: 8px;
+}
+
+.button-exit {
+  color: #000;
+  margin-top: 8px;
+}
